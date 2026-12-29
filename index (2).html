@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодний свояк</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Rubik:wght@500;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#06101f radial-gradient(ellipse 90% 70% at 50% 0,#1c3a66,#0b1a33 55%,#050c18) fixed;color:#f6f1e4;font:500 2.8vmin Rubik,Arial,sans-serif;text-align:center;overflow-x:hidden}
+body:before{content:"";display:block;height:2.6vmin;background:radial-gradient(circle at 50% 70%,#fff3c4 0,#ffc65c 18%,rgba(255,170,50,.25) 35%,transparent 60%) 0 0/8vmin 100%,linear-gradient(transparent 30%,#c9a45c66 30%,#c9a45c66 36%,transparent 36%);animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.6}}
+#app{min-height:calc(100vh - 2.6vmin);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2vmin 3vmin}
+h1,h2,td{font-family:Unbounded,Arial,sans-serif;font-weight:700}
+h1{font-size:8vmin;color:#f0d392;margin:2vmin;text-shadow:0 0 4vmin #f0b84a55}
+h2{font-size:5.4vmin;line-height:1.35;max-width:86vw;margin:3vmin auto}
+p{margin:1.2vmin;color:#c5d2e8}
+.snow{position:fixed;top:-3vh;width:.7vmin;height:.7vmin;border-radius:50%;background:#fff;box-shadow:0 0 1vmin #fff;opacity:.5;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(6vw,106vh)}}
+#qr{background:#fff;padding:2vmin;border-radius:1.5vmin;border:.6vmin solid #d9b56b;margin:2vmin}
+#qr img,#qr canvas{width:36vmin!important;height:36vmin!important}
+table{width:94vw;border-spacing:.7vmin;table-layout:fixed}
+td{height:9.5vmin;background:linear-gradient(160deg,#234a80,#122b52);border:1px solid #d9b56b66;border-radius:.8vmin;font-size:4.6vmin;color:#f0d392;box-shadow:inset 0 1px 0 #ffffff33}
+td.t{width:34%;text-align:left;padding-left:2.5vmin;font-size:3vmin;color:#f6f1e4;background:linear-gradient(90deg,#7a1f2e,#571624)}
+#app>div:last-child{margin-top:auto;padding-top:1.5vmin}
+.pl{display:inline-block;min-width:24vmin;margin:0 1vmin;padding:1.2vmin 3vmin;border-top:.4vmin solid #d9b56b;background:linear-gradient(#ffffff14,#ffffff03);font:700 3.6vmin Unbounded,Arial,sans-serif}
+.pl.on{background:linear-gradient(#f0d392,#c99f50);color:#1a1206}
+button,input{display:block;width:100%;margin:1.5vmin 0;padding:4vw;border-radius:2vw;font:700 4.6vw Rubik,Arial,sans-serif}
+button{border:1px solid #d9b56b;background:linear-gradient(#27508a,#143059);color:#f6f1e4}
+button:active{background:#d9b56b;color:#1a1206}
+input{border:2px solid #d9b56b;background:#fffaf0;color:#14213a;text-align:center}
+.buzz{width:68vw;height:68vw;margin:6vw auto;border-radius:50%;border:2vw solid #d9b56b;background:radial-gradient(circle at 35% 30%,#ef4b5f,#9e1228 60%,#5e0816);color:#fff;font-size:11vw;box-shadow:0 3vw 8vw #0009}
+.buzz:active{transform:scale(.95);background:#c4142f;color:#fff}
+.wait{filter:grayscale(.85) brightness(.7)}
+body.phone{font-size:4.6vw}body.phone h1{font-size:9vw}body.phone h2{font-size:5.8vw}body.phone #app{justify-content:flex-start;align-items:stretch}
+h1{font-style:italic;color:#fff;text-shadow:.06em .06em 0 #d11f36,.12em .12em 0 #0008;transform:rotate(-2deg)}
+td{background:linear-gradient(#fff,#dbe9ff);color:#10254f;border:0;border-bottom:.8vmin solid #7fa4dd;font-weight:900}
+td.t{text-align:center;padding:0 1vmin;background:linear-gradient(105deg,#d11f36,#8c0f24);color:#fff;border-bottom-color:#560815;font:800 3.2vmin Rubik,Arial,sans-serif;text-transform:uppercase}
+.pl{border:0;border-radius:1vmin;background:#2a35c4;transform:skewX(-6deg);text-transform:uppercase}
+.pl:nth-child(3n+2){background:#c41a2f}.pl:nth-child(3n){background:#c99208}
+.pl.on{background:#fff;color:#10254f;box-shadow:0 0 4vmin #fff}
+#snd{width:auto;margin:1vmin;padding:1.2vmin 3vmin;font-size:2.6vmin}
+</style></head><body><div id="app"><h2>Загрузка…</h2></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Тема: [название, вопросы по возрастанию цены]. Ответы через |. Знак * = задание, его судит соперник.
+const R=[[["Флаги",[["Чей это флаг?","япония","<svg viewBox='0 0 30 20' style='width:42vmin;border:.6vmin solid #fff;border-radius:1vmin'><path fill='#fff' d='M0 0H30V20H0z'/><circle cx='15' cy='10' r='6' fill='#bc002d'/></svg>"],["Чей это флаг?","швеция","<svg viewBox='0 0 30 20' style='width:42vmin;border:.6vmin solid #fff;border-radius:1vmin'><path fill='#006aa7' d='M0 0H30V20H0z'/><path fill='#fecc00' d='M9 0h4v20H9zM0 8h30v4H0z'/></svg>"],["Чей это флаг?","швейцария","<svg viewBox='0 0 30 20' style='width:42vmin;border:.6vmin solid #fff;border-radius:1vmin'><path fill='#d52b1e' d='M0 0H30V20H0z'/><path fill='#fff' d='M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z'/></svg>"],["Чей это флаг?","чехия","<svg viewBox='0 0 30 20' style='width:42vmin;border:.6vmin solid #fff;border-radius:1vmin'><path fill='#fff' d='M0 0H30V20H0z'/><path fill='#d7141a' d='M0 10h30v10H0z'/><path fill='#11457e' d='M0 0L15 10L0 20z'/></svg>"]]],["8 бит",[["Из какой игры эта мелодия?","тетрис|tetris","E5 B4 C5 D5 C5 B4 A4 A4 C5 E5 D5 C5 B4 B4 C5 D5 E5 C5 A4 A4"],["Что это за новогодняя песня?","в лесу родилась елочка|елочка","C4 A4 A4 G4 A4 F4 C4 C4 C4 A4 A4 A#4 G4 C5"],["Фамилия композитора (подсказка: он был глухим)","бетховен","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4"],["Фамилия композитора","моцарт","B4 A4 G#4 A4 C5 - D5 C5 B4 C5 E5 - F5 E5 D#5 E5 B5 A5 G#5 A5 B5 A5 G#5 A5 C6"]]],["В ответе «КОТ»",[["Рубленое мясо, пожаренное лепёшкой","котлета"],["Прозрачная липкая лента","скотч"],["Яма под фундамент дома","котлован"],["Вязаное полотно, из которого шьют футболки","трикотаж"]]],["Блюдо по составу",[["Свёкла, капуста, картофель, бульон","борщ"],["Тесто, томатный соус, сыр","пицца"],["Картофель, горошек, яйца, колбаса, майонез","оливье"],["Рис, баранина, морковь, зира","плов"]]],["Кино по эмодзи",[["🦁👑","король лев"],["🕷️👨","человек паук|человекпаук"],["💍🌋🧝","властелин колец"],["👻🚫🔫","охотники за привидениями"]]]],[["Страна по 3 словам",[["Кенгуру, коала, бумеранг","австралия"],["Пирамиды, Нил, сфинкс","египет"],["Кленовый лист, хоккей, сироп","канада"],["Тюльпаны, мельницы, сыр гауда","нидерланды|голландия"]]],["Спорт по инвентарю",[["Волан и ракетка","бадминтон"],["Кий и лузы","бильярд"],["Камень и щётки","керлинг"],["Рапира и маска","фехтование"]]],["Что дальше?",[["1, 1, 2, 3, 5, 8, …","13"],["П, В, С, Ч, П, …","с|суббота"],["О, Д, Т, Ч, П, …","ш|шесть"],["Январь, март, май, июль, …","август"]]],["Анаграммы: столицы",[["ИГРА","рига"],["СОЛО","осло"],["ЖАПИР","париж"],["БРЕНИЛ","берлин"]]],["Красное, чёрное, зеро",[["?"],["?"],["?"],["?"]]]],[["С подвохом",[["Сколько месяцев в году имеют 28 дней?","12|все"],["Ты обогнал бегуна, который шёл вторым. На каком ты месте?","2|на втором|второе|втором"],["Что можно приготовить, но нельзя съесть?","уроки"],["Сколько концов у трёх с половиной палок?","8|восемь"]]],["Не то, чем кажется",[["Какой жёлтый фрукт ботаники считают ягодой?","банан"],["Какой «орех» на самом деле бобовое?","арахис"],["Какого цвета «чёрный ящик» самолёта?","оранжевый|оранжевого"],["Сколько сердец у осьминога?","3|три"]]],["Фильм по деталям",[["Баня, 31 декабря, самолёт","ирония судьбы"],["Красная и синяя таблетки","матрица"],["Шляпа, хлыст, археолог","индиана джонс"],["Гипс, бриллианты, «чёрт побери»","бриллиантовая рука"]]],["Космос и физика",[["Какую планету называют Красной?","марс"],["Фамилия первого человека на Луне","армстронг"],["Самая горячая планета","венера"],["Что тяжелее: килограмм ваты или килограмм железа?","одинаково|равны|поровну|они равны"]]],["Игры",[["Что надо крикнуть в UNO, когда осталась одна карта?","уно|uno"],["Как зовут усатого водопроводчика в красной кепке?","марио|mario|супер марио"],["Как зовут жёлтого покемона с хвостом-молнией?","пикачу"],["В какой игре мир из кубиков и взрываются криперы?","майнкрафт|minecraft"]]]]];
+const FIN=[["Космос",["Самая горячая планета Солнечной системы","венера"]],["География",["Какая страна сильнее всех вытянута с севера на юг вдоль Тихого океана в Южной Америке?","чили"]],["Наука",["Кто открыл периодический закон химических элементов?","менделеев"]],["Кино",["Кто снял «Иронию судьбы»?","рязанов|эльдар рязанов"]],["История",["Каким годом датируется первое упоминание Москвы?","1147"]]];
+const total=r=>R[r].reduce((n,t)=>n+t[1].length,0);
+const app=document.getElementById("app"),PRE="ny-svoyak-";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const norm=s=>String(s).toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9 ]/g,"").trim();
+function near(a,b){if(a===b)return true;if(b.length<5||/\d/.test(b)||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)}
+const right=(a,key)=>key.split("|").some(k=>near(norm(a),norm(k)));
+for(let i=0;i<18;i++){const s=document.createElement("span");s.className="snow";s.style.cssText="left:"+Math.random()*96+"vw;animation-duration:"+(7+Math.random()*9)+"s;animation-delay:-"+Math.random()*12+"s";document.body.appendChild(s)}
+const room=new URLSearchParams(location.search).get("r");
+if(!window.Peer||!window.QRCode)app.innerHTML="<h2>Нет интернета. Обновите страницу.</h2>";
+else if(!/^http/.test(location.protocol))app.innerHTML="<h2>Сначала выложите файл на сайт и откройте по ссылке.</h2>";
+else room?phone():tv();
+
+let ac;
+function play(notes){if(!ac)return;ac.resume();const N={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2};let t=ac.currentTime+.3;
+ notes.split(" ").forEach(n=>{if(n!=="-"){const o=ac.createOscillator(),g=ac.createGain(),semi=N[n[0]]+(n[1]==="#"?1:0)+12*(+n.slice(-1)-4);o.type="square";o.frequency.value=440*Math.pow(2,semi/12);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.28)}t+=.29})}
+function sound(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac)ac=new A();ac.resume()}
+function tv(){
+let played;document.addEventListener("keydown",sound);document.addEventListener("click",sound);
+const P={};let peer,code,ph="lobby",k=0,timer,rounds=3,r=0,used={},turn,q,who,tried=[],stake={},msg="",themes,lock={};
+const all=()=>Object.keys(P),on=()=>all().filter(i=>P[i].c.open),nm=i=>esc(P[i].name);
+const rich=()=>all().filter(i=>P[i].s>0);
+function go(p,sec,then){clearTimeout(timer);ph=p;k++;if(sec)timer=setTimeout(then,sec*1000);draw();sync()}
+function open(){code=""+Math.floor(1000+Math.random()*9000);peer=new Peer(PRE+code);
+peer.on("open",draw);
+peer.on("connection",c=>{c.on("data",d=>got(c,d));c.on("close",sync)});
+peer.on("disconnected",()=>setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},2000));
+peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();open()}else if(!all().length&&!peer.open)app.innerHTML="<h2>Нет связи. Обновите страницу.</h2>"})}
+function got(c,d){
+ if(d.t==="hi"){if(!P[d.id]){if(all().length>=4||ph!=="lobby")return c.send({h:"<h2>Мест нет или игра уже идёт</h2>"});P[d.id]={name:String(d.name).slice(0,12),s:0}}P[d.id].c=c;if(ph==="lobby")draw();return sync()}
+ const id=all().find(i=>P[i].c===c);if(!id||d.k!==k)return;const v=d.v;
+ if(ph==="lobby"||ph==="end"){rounds=v==="short"?1:3;all().forEach(i=>P[i].s=0);turn=all()[Math.floor(Math.random()*all().length)];r=0;used={};intro()}
+ else if(ph==="board"&&(id===turn||!P[turn].c.open))pick(v);
+ else if(ph==="cat"&&id===turn&&P[v]){who=turn=v;ask()}
+ else if(ph==="mod"&&id===turn){if(P[v]&&v!==id){if(q.kind==="swap"){const a=P[id].s;P[id].s=P[v].s;P[v].s=a}else{P[v].s-=300;P[id].s+=300}}read()}
+ else if(ph==="bid"&&!(id in stake)){stake[id]=Math.min(Math.max(q.val,Math.floor(+v)||0),Math.max(q.val,P[id].s));if(on().every(i=>i in stake))endBid();else sync()}
+ else if(ph==="read"&&v==="buzz")lock[id]=Date.now()+1500;
+ else if(ph==="buzz"&&v==="buzz"&&!tried.includes(id)&&!(lock[id]>Date.now())){who=id;answer()}
+ else if(ph==="answer"&&id===who){if(q.task)go("judge",40,()=>result(false));else result(right(v,q.key),v)}
+ else if(ph==="judge"&&id!==who)result(v==="yes");
+ else if(ph==="fsel"&&id===turn&&themes.includes(+v)){themes=themes.filter(t=>t!==+v);const a=rich();turn=a[(a.indexOf(turn)+1)%a.length];themes.length>1?go("fsel",30,cut):bets()}
+ else if(ph==="fbet"&&rich().includes(id)&&!(id in stake)){stake[id]=Math.min(Math.max(1,Math.floor(+v)||1),P[id].s);if(rich().every(i=>i in stake))finalQ();else sync()}
+ else if(ph==="fans"&&id in stake&&!(id in lock)){lock[id]=String(v).slice(0,40);if(Object.keys(stake).every(i=>i in lock))finalEnd();else sync()}
+}
+function pick(v){const a=String(v).split("-").map(Number),t=R[r][a[0]];if(!t||!t[1][a[1]]||used[v])return;used[v]=1;
+ const x=t[1][a[1]];q={theme:t[0],val:(a[1]+1)*100*(r+1),task:x[0][0]==="*",text:x[0].replace("* ",""),key:x[1],media:x[2]};tried=[];stake={};msg="";
+ const left=total(r)-Object.keys(used).length;q.kind={3:"cat",15:"cat",10:"bid",17:"swap",7:"take"}[left]||"";
+ if(x[0]==="?"){q.opts=["Красное","Чёрное","Зеро"];q.text="🎰 Красное, чёрное или зеро?";q.key=q.opts[Math.floor(Math.random()*3)]}
+ if(q.kind==="cat"&&on().length>1)go("cat",25,()=>{who=turn=on().find(i=>i!==turn)||turn;ask()});
+ else if((q.kind==="swap"||q.kind==="take")&&on().length>1)go("mod",25,read);else if(q.kind==="bid")go("bid",30,endBid);else read()}
+function endBid(){let best;on().forEach(i=>{if(!(i in stake))stake[i]=q.val;if(!best||stake[i]>stake[best])best=i});who=turn=best||turn;q.val=stake[who]||q.val;ask()}
+function ask(){q.solo=true;answer()}
+function read(){lock={};go("read",2+q.text.length*.05+(q.media&&q.media[0]!=="<"?6:0),()=>go("buzz",12,()=>reveal("Никто не ответил")))}
+function answer(){go("answer",q.task?60:30,()=>q.task?go("judge",40,()=>result(false)):result(false))}
+function result(ok,said){P[who].s+=ok?q.val:-q.val;tried.push(who);
+ msg=nm(who)+(ok?": верно! +":": неверно. −")+q.val+(said&&!ok?" («"+esc(said)+"»)":"");
+ if(ok){turn=who;return reveal(msg)}
+ if(!q.solo&&on().some(i=>!tried.includes(i))){lock={};go("buzz",10,()=>reveal("Никто не ответил"))}else reveal(msg)}
+function reveal(m){msg=m;go("reveal",5,next)}
+function intro(){go("intro",7,()=>go("board"))}
+function next(){if(Object.keys(used).length<total(r))return go("board");r++;used={};
+ if(r<rounds){turn=all().slice().sort((a,b)=>P[a].s-P[b].s)[0];return intro()}
+ if(!rich().length)return go("end");themes=FIN.map((x,i)=>i);turn=rich().sort((a,b)=>P[a].s-P[b].s)[0];go("fsel",30,cut)}
+function cut(){themes.shift();themes.length>1?go("fsel",30,cut):bets()}
+function bets(){stake={};go("fbet",40,finalQ)}
+function finalQ(){rich().forEach(i=>{if(!(i in stake))stake[i]=1});lock={};go("fans",45,finalEnd)}
+function finalEnd(){const key=FIN[themes[0]][1][1];msg=Object.keys(stake).map(i=>{const ok=right(lock[i]||"",key);P[i].s+=ok?stake[i]:-stake[i];return "<p>"+nm(i)+": «"+esc(lock[i]||"—")+"» "+(ok?"+":"−")+stake[i]+"</p>"}).join("")+"<p>Ответ: "+esc(key.split("|")[0])+"</p>";go("end")}
+function bar(){return "<div>"+all().map(i=>"<span class='pl"+(i===(ph==="board"?turn:["answer","judge"].includes(ph)?who:"")?" on":"")+"'>"+nm(i)+"<br>"+P[i].s+"</span>").join("")+"</div>"}
+function draw(){let h="";
+ if(ph==="lobby"){h="<h1>Новогодний свояк</h1><div id='qr'></div><button id='snd' autofocus>Включить звук (кнопка OK на пульте)</button><p>Отсканируйте код телефоном. Комната "+code+"</p>"}
+ else if(ph==="board")h="<p>Раунд "+(r+1)+". Выбирает "+nm(turn)+"</p><table>"+R[r].map((t,a)=>"<tr><td class='t'>"+t[0]+"</td>"+t[1].map((x,b)=>"<td>"+(used[a+"-"+b]?"":(b+1)*100*(r+1))+"</td>").join("")+"</tr>").join("")+"</table>";
+ else if(ph==="intro")h="<h1>Раунд "+(r+1)+"</h1>"+R[r].map(t=>"<p>"+t[0]+"</p>").join("");
+ else if(ph==="mod")h="<h1>Модификатор!</h1><h2>"+nm(turn)+(q.kind==="swap"?" может поменяться баллами":" может забрать 300 баллов")+"</h2>";
+ else if(ph==="cat")h="<h1>Кот в мешке!</h1><h2>"+nm(turn)+" отдаёт вопрос сопернику</h2>";
+ else if(ph==="bid")h="<h1>Аукцион!</h1><h2>"+q.theme+". Делайте ставки на телефонах</h2>";
+ else if(["read","buzz","answer","judge"].includes(ph))h="<p>"+q.theme+" за "+q.val+"</p>"+(q.media&&q.media[0]==="<"?q.media:"")+"<h2>"+esc(q.text)+"</h2><p>"+(ph==="read"?"Читаем…":ph==="buzz"?"ЖМИТЕ! "+msg:ph==="answer"?"Отвечает "+nm(who):"Соперник оценивает")+"</p>";
+ else if(ph==="reveal")h="<h2>"+msg+"</h2>"+(q.task?"":"<p>Ответ: "+esc(q.key.split("|")[0])+"</p>");
+ else if(ph==="fsel")h="<h1>Финал</h1><p>"+nm(turn)+" убирает тему</p>"+themes.map(t=>"<h2>"+FIN[t][0]+"</h2>").join("");
+ else if(ph==="fbet")h="<h1>"+FIN[themes[0]][0]+"</h1><h2>Тайные ставки на телефонах</h2>";
+ else if(ph==="fans")h="<h2>"+FIN[themes[0]][1][0]+"</h2><p>Пишите ответ, 45 секунд</p>";
+ else{const top=Math.max(...all().map(i=>P[i].s)),w=all().filter(i=>P[i].s===top);h="<h1>"+(w.length>1?"Ничья!":"Победил "+nm(w[0]))+"</h1>"+msg+"<p>С Новым годом!</p>"}
+ app.innerHTML=h+bar();
+ if((ph==="read"||ph==="answer")&&q.media&&q.media[0]!=="<"&&played!==q){played=q;play(q.media)}
+ if(ph==="lobby")document.getElementById("snd").focus();
+ if(ph==="lobby")new QRCode(document.getElementById("qr"),{text:location.href.split("?")[0]+"?r="+code,width:400,height:400})}
+const btn=(v,t,c)=>"<button data-v='"+v+"' class='"+(c||"")+"'>"+t+"</button>";
+const inp=(t,type)=>"<input id='in' placeholder='"+t+"' autocomplete='off' type='"+type+"'><button id='send'>Отправить</button>";
+function ui(id){const me=P[id],w="<h2>Смотри на экран</h2>",start=btn("full","Полная игра: 3 раунда")+btn("short","Быстрая: 1 раунд и финал");
+ if(ph==="lobby")return "<h2>Ты в игре! Когда все зайдут, выбирайте режим</h2>"+start;
+ if(ph==="end")return "<h2>Игра окончена</h2>"+start;
+ if(ph==="board"&&(id===turn||!P[turn].c.open))return "<h2>Выбирай вопрос</h2>"+R[r].map((t,a)=>t[1].map((x,b)=>used[a+"-"+b]?"":btn(a+"-"+b,t[0]+" "+(b+1)*100*(r+1))).join("")).join("");
+ if(ph==="mod"&&id===turn)return "<h2>"+(q.kind==="swap"?"С кем поменяться?":"У кого забрать 300?")+"</h2>"+on().filter(i=>i!==id).map(i=>btn(i,nm(i)+": "+P[i].s)).join("")+btn("skip","Не использовать");
+ if(ph==="cat"&&id===turn)return "<h2>Кому отдать кота?</h2>"+on().filter(i=>i!==id).map(i=>btn(i,nm(i))).join("");
+ if(ph==="bid"&&!(id in stake))return "<h2>Ставка от "+q.val+" до "+Math.max(q.val,me.s)+"</h2>"+inp("Ставка","number");
+ if(ph==="read"||ph==="buzz")return tried.includes(id)?w:btn("buzz",ph==="read"?"Жди…":"ЖМИ!","buzz"+(ph==="read"?" wait":""));
+ if(ph==="answer"&&id===who)return "<h2>"+esc(q.text)+"</h2>"+(q.opts?q.opts.map(o=>btn(o,o)).join(""):q.task?"<p>Выполняй, потом жми</p>"+btn("done","Готово"):inp("Твой ответ","text"));
+ if(ph==="judge"&&id!==who)return "<h2>Засчитываем? "+esc(q.text)+"</h2>"+btn("yes","Засчитано")+btn("no","Не засчитано");
+ if(ph==="fsel"&&id===turn)return "<h2>Убери одну тему</h2>"+themes.map(t=>btn(t,FIN[t][0])).join("");
+ if(ph==="fbet"&&rich().includes(id)&&!(id in stake))return "<h2>Ставка от 1 до "+me.s+"</h2>"+inp("Ставка","number");
+ if(ph==="fans"&&id in stake&&!(id in lock))return "<h2>"+FIN[themes[0]][1][0]+"</h2>"+inp("Ответ","text");
+ return w}
+function sync(){on().forEach(i=>P[i].c.send({k,h:ui(i)+"<p>"+nm(i)+": "+P[i].s+"</p>"}))}
+open()}
+
+function phone(){
+document.body.className="phone";
+let id,name="",peer,conn,retry,last="",k;
+try{id=localStorage.getItem("sv-id");if(!id){id="p"+Math.random().toString(36).slice(2);localStorage.setItem("sv-id",id)}}catch(e){id="p"+Math.random().toString(36).slice(2)}
+app.innerHTML="<h1>Свояк</h1><input id='n' maxlength='12' placeholder='Твоё имя'><button id='j'>Войти</button>";
+document.getElementById("j").onclick=()=>{name=document.getElementById("n").value.trim();if(name)connect()};
+function connect(){clearTimeout(retry);retry=0;if(peer)peer.destroy();last="";app.innerHTML="<h2>Подключаемся…</h2>";
+ const mine=peer=new Peer(),lost=()=>{if(mine===peer&&!retry)retry=setTimeout(connect,2500)};
+ mine.on("open",()=>{conn=mine.connect(PRE+room,{reliable:true});conn.on("open",()=>conn.send({t:"hi",id,name}));conn.on("data",show);conn.on("close",lost)});
+ mine.on("error",lost);setTimeout(()=>{if(mine===peer&&!(conn&&conn.open))lost()},9000)}
+function show(m){if(m.h===last&&m.k===k)return;last=m.h;k=m.k;app.innerHTML=m.h;
+ const send=v=>{if(conn.open)conn.send({k:m.k,v})};
+ app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>send(b.dataset.v));
+ const s=document.getElementById("send");if(s)s.onclick=()=>{const v=document.getElementById("in").value.trim();if(v)send(v)}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&name&&!(conn&&conn.open))connect()})}
+</script></body></html>
