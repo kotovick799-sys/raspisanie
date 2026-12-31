@@ -190,7 +190,7 @@ function open(){code=""+Math.floor(1000+Math.random()*9000);peer=new Peer(PRE+co
 peer.on("open",draw);
 peer.on("connection",c=>{c.on("data",d=>got(c,d));c.on("close",sync);c.on("error",sync)});
 peer.on("disconnected",()=>setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},2000));
-peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();open()}else if(!all().length&&!peer.open)app.innerHTML="<h2>Нет связи. Обновите страницу.</h2>"}
+peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();open()}else if(!peer.open){app.innerHTML="<h2>Нет связи. Пробую снова…</h2>";setTimeout(()=>{if(!peer.destroyed&&!peer.open)try{peer.reconnect()}catch(err){}},3000)}}
 )}
 function got(c,d){
  if(d.t==="hi"){if(!P[d.id]){if(all().length>=10||ph!=="lobby")return c.send({h:"<h2>Мест нет или игра уже идёт</h2>"});P[d.id]={name:String(d.name).slice(0,12),s:0}}P[d.id].c=c;if(ph==="lobby")draw();return sync()}
@@ -275,22 +275,25 @@ app.innerHTML="<h1>Свояк</h1><input id='n' maxlength='12' placeholder='Тв
 document.getElementById("j").onclick=()=>{name=document.getElementById("n").value.trim();if(name)connect()};
 function connect(){clearTimeout(retry);retry=0;if(peer)peer.destroy();last="";conn=null;app.innerHTML="<h2>Подключаемся…</h2>";
  const mine=peer=new Peer(undefined,{config:{iceServers:ICES}});
+ let pTry=0;
  const stat=t=>{if(mine===peer&&!(conn&&conn.open))app.innerHTML="<h2>"+esc(t)+"</h2>"};
  const lost=()=>{if(mine===peer&&!retry)retry=setTimeout(connect,2500)};
- const tryConn=()=>{if(mine!==peer)return;stat("Соединяемся с ТВ, комната "+room+"…");
+ const peerBackoff=()=>{if(mine!==peer||retry)return;const d=Math.min(15000,2000*Math.pow(2,Math.min(pTry,3)))+Math.floor(Math.random()*1000);pTry++;stat("Связь с сервером прервалась. Пробую снова…");retry=setTimeout(()=>{retry=0;try{mine.reconnect()}catch(e){lost()}},d)};
+ const connRetry=()=>{if(mine!==peer||retry)return;retry=setTimeout(()=>{retry=0;tryConn()},2000+Math.floor(Math.random()*1500))};
+ const tryConn=()=>{if(mine!==peer||(conn&&conn.open))return;stat("Соединяемся с ТВ, комната "+room+"…");
   conn=mine.connect(PRE+room,{reliable:true});
-  conn.on("open",()=>conn.send({t:"hi",id,name}));
+  conn.on("open",()=>{pTry=0;conn.send({t:"hi",id,name})});
   conn.on("data",show);
   conn.on("close",()=>{if(mine===peer&&!retry)retry=setTimeout(connect,2500)});
-  conn.on("error",()=>{if(!(conn&&conn.open))lost()});
-  try{conn.on("iceStateChanged",st=>{if(st==="failed"||st==="closed")lost()})}catch(e){}};
+  conn.on("error",()=>{if(!(conn&&conn.open))connRetry()});
+  try{conn.on("iceStateChanged",st=>{if(st==="failed"||st==="closed")connRetry()})}catch(e){}};
  mine.on("open",tryConn);
- mine.on("disconnected",()=>{try{mine.reconnect()}catch(e){}});
+ mine.on("disconnected",()=>peerBackoff());
  mine.on("error",e=>{if(mine!==peer)return;const ty=(e&&e.type)||"ошибка";
-  if(conn&&conn.open){if(ty==="socket-closed"||ty==="network")try{mine.reconnect()}catch(err){}return}
-  if(ty==="peer-unavailable"){stat("Не видно ТВ с комнатой "+room+". Проверь код на ТВ и что игра открыта там.");if(!retry)retry=setTimeout(tryConn,2500);return}
-  stat("Ошибка связи: "+ty);lost()});
- setTimeout(()=>{if(mine===peer&&!(conn&&conn.open))lost()},12000)}
+  if(conn&&conn.open){try{mine.reconnect()}catch(err){}return}
+  if(ty==="peer-unavailable"){stat("Не видно ТВ с комнатой "+room+". Проверь код на ТВ и что игра открыта там.");connRetry();return}
+  stat("Ошибка связи: "+ty);peerBackoff()});
+ setTimeout(()=>{if(mine!==peer||(conn&&conn.open))return;if(!mine.open)peerBackoff();else connRetry()},12000)}
 function show(m){if(m.h===last&&m.k===k)return;last=m.h;k=m.k;app.innerHTML=m.h;
  const send=v=>{if(conn.open)conn.send({k:m.k,v})};
  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>send(b.dataset.v));
