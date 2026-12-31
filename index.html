@@ -1,53 +1,160 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Новогодний свояк</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Rubik:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Rubik:wght@500;800&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{background:#06101f radial-gradient(ellipse 90% 70% at 50% 0,#1c3a66,#0b1a33 55%,#050c18) fixed;color:#f6f1e4;font:500 2.8vmin Rubik,Arial,sans-serif;text-align:center;overflow-x:hidden}
-body:before{content:"";display:block;height:2.6vmin;background:radial-gradient(circle at 50% 70%,#fff3c4 0,#ffc65c 18%,rgba(255,170,50,.25) 35%,transparent 60%) 0 0/8vmin 100%,linear-gradient(transparent 30%,#c9a45c66 30%,#c9a45c66 36%,transparent 36%);animation:glow 3s ease-in-out infinite alternate}
-@keyframes glow{to{opacity:.6}}
-#app{min-height:calc(100vh - 2.6vmin);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2vmin 3vmin}
+html,body{height:100%}
+body{background:radial-gradient(130% 95% at 50% -10%,#3b2470,#1a0f3d 52%,#0a0518 100%) fixed;color:#f6f1e4;font:500 2.6vmin Rubik,Arial,sans-serif;text-align:center;overflow-x:hidden}
+body:before{content:"";position:fixed;top:0;left:0;right:0;height:2.4vmin;z-index:6;pointer-events:none;filter:drop-shadow(0 0 .7vmin #fff9);background-image:radial-gradient(circle,#ff8a8a 0 .55vmin,#ffffff88 .8vmin,transparent 1.1vmin),radial-gradient(circle,#ffd166 0 .55vmin,#ffffff88 .8vmin,transparent 1.1vmin),radial-gradient(circle,#4ecdc4 0 .55vmin,#ffffff88 .8vmin,transparent 1.1vmin),radial-gradient(circle,#ff9de2 0 .55vmin,#ffffff88 .8vmin,transparent 1.1vmin);background-size:8vmin 100%,8vmin 100%,8vmin 100%,8vmin 100%;background-position:0 50%,2vmin 50%,4vmin 50%,6vmin 50%;background-repeat:repeat-x;animation:chase 1.1s linear infinite}
+@keyframes chase{from{background-position:0 50%,2vmin 50%,4vmin 50%,6vmin 50%}to{background-position:8vmin 50%,10vmin 50%,12vmin 50%,14vmin 50%}}
+@keyframes twinkle{from{opacity:.45}to{opacity:.95}}
+@keyframes shimmer{from{background-position:50% 0}to{background-position:50% 100%}}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes qrglow{from{box-shadow:0 0 0 .35vmin #d9b56b,0 2vmin 5vmin #000a,0 0 3vmin #ffd16622}to{box-shadow:0 0 0 .35vmin #ffd166,0 2vmin 5vmin #000a,0 0 7vmin #ffd16666}}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85;animation:twinkle 2.8s ease-in-out infinite alternate;background-image:radial-gradient(circle at 8% 18%,#fff 0 .14vmin,transparent .38vmin),radial-gradient(circle at 22% 64%,#fff 0 .12vmin,transparent .34vmin),radial-gradient(circle at 37% 30%,#cfe4ff 0 .16vmin,transparent .4vmin),radial-gradient(circle at 55% 78%,#fff 0 .12vmin,transparent .34vmin),radial-gradient(circle at 68% 16%,#ffe9b8 0 .15vmin,transparent .38vmin),radial-gradient(circle at 82% 52%,#fff 0 .13vmin,transparent .36vmin),radial-gradient(circle at 93% 82%,#cfe4ff 0 .16vmin,transparent .4vmin),radial-gradient(circle at 45% 48%,#fff 0 .1vmin,transparent .3vmin)}
+#app{position:relative;z-index:1;min-height:calc(100vh - 2vmin);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:3.6vmin 3vmin 2vmin}
+#app>*:not(:last-child){animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(1.2vmin) scale(.98)}to{opacity:1;transform:none}}
 h1,h2,td{font-family:Unbounded,Arial,sans-serif;font-weight:700}
-h1{font-size:8vmin;color:#f0d392;margin:2vmin;text-shadow:0 0 4vmin #f0b84a55}
-h2{font-size:5.4vmin;line-height:1.35;max-width:86vw;margin:3vmin auto}
-p{margin:1.2vmin;color:#c5d2e8}
-.snow{position:fixed;top:-3vh;width:.7vmin;height:.7vmin;border-radius:50%;background:#fff;box-shadow:0 0 1vmin #fff;opacity:.5;pointer-events:none;animation:fall linear infinite}
+h1{font-size:7.4vmin;line-height:1.15;color:#f0d392;background:linear-gradient(180deg,#fff3c4,#f0d392 45%,#c99208);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:100% 220%;text-shadow:0 .4vmin 3vmin #f0b84a44;margin:1vmin}
+h1:after{content:"¼4 º6 ¼4";display:block;font-size:.42em;letter-spacing:.35em;color:#9ad1ff;-webkit-text-fill-color:#9ad1ff;margin-top:.6vmin;transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite alternate;text-shadow:0 0 1.5vmin #9ad1ff99}
+h2{font-size:5.4vmin;line-height:1.35;max-width:88vw;margin:2.2vmin auto;color:#fff;text-shadow:0 .3vmin 1.6vmin #000c}
+p{margin:1vmin;color:#d5e2f8;text-shadow:0 .2vmin 1vmin #000a}
+.snow{position:fixed;top:-3vh;width:.7vmin;height:.7vmin;border-radius:50%;background:#fff;box-shadow:0 0 1vmin #fff;opacity:.55;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(6vw,106vh)}}
-#qr{background:#fff;padding:2vmin;border-radius:1.5vmin;border:.6vmin solid #d9b56b;margin:2vmin}
-#qr img,#qr canvas{width:36vmin!important;height:36vmin!important}
-table{width:94vw;border-spacing:.7vmin;table-layout:fixed}
-td{height:9.5vmin;background:linear-gradient(160deg,#234a80,#122b52);border:1px solid #d9b56b66;border-radius:.8vmin;font-size:4.6vmin;color:#f0d392;box-shadow:inset 0 1px 0 #ffffff33}
-td.t{width:34%;text-align:left;padding-left:2.5vmin;font-size:3vmin;color:#f6f1e4;background:linear-gradient(90deg,#7a1f2e,#571624)}
-#app>div:last-child{margin-top:auto;padding-top:1.5vmin}
-.pl{display:inline-block;min-width:24vmin;margin:0 1vmin;padding:1.2vmin 3vmin;border-top:.4vmin solid #d9b56b;background:linear-gradient(#ffffff14,#ffffff03);font:700 3.6vmin Unbounded,Arial,sans-serif}
-.pl.on{background:linear-gradient(#f0d392,#c99f50);color:#1a1206}
-button,input{display:block;width:100%;margin:1.5vmin 0;padding:4vw;border-radius:2vw;font:700 4.6vw Rubik,Arial,sans-serif}
-button{border:1px solid #d9b56b;background:linear-gradient(#27508a,#143059);color:#f6f1e4}
-button:active{background:#d9b56b;color:#1a1206}
-input{border:2px solid #d9b56b;background:#fffaf0;color:#14213a;text-align:center}
-.buzz{width:68vw;height:68vw;margin:6vw auto;border-radius:50%;border:2vw solid #d9b56b;background:radial-gradient(circle at 35% 30%,#ef4b5f,#9e1228 60%,#5e0816);color:#fff;font-size:11vw;box-shadow:0 3vw 8vw #0009}
-.buzz:active{transform:scale(.95);background:#c4142f;color:#fff}
+#qr{background:linear-gradient(180deg,#ffffff,#e8efff);padding:1.8vmin;border-radius:2vmin;box-shadow:0 0 0 .35vmin #d9b56b,0 2vmin 5vmin #000a,0 0 6vmin #ffd16633}
+#qr img,#qr canvas{width:34vmin!important;height:34vmin!important}
+table{width:96vw;border-spacing:.7vmin;table-layout:fixed;background:linear-gradient(180deg,#3a2a72,#190f38);padding:1.2vmin;border-radius:2vmin;box-shadow:0 2vmin 5vmin #000b,inset 0 0 0 .3vmin #d9b56b55}
+td{height:8.8vmin;background:linear-gradient(180deg,#ffffff 0%,#dbe7ff 45%,#a9c2ee 100%);color:#10254f;border-radius:1.2vmin;font:900 4.4vmin Unbounded,Arial,sans-serif;box-shadow:inset 0 -.7vmin 0 #7e9bd866,inset 0 .3vmin 0 #fff,0 .5vmin 1vmin #0006}
+td.t{width:31%;text-align:center;padding:0 1vmin;background:linear-gradient(160deg,#e0263f,#8f0f26 60%,#5e0816);color:#ffe9b8;border:.25vmin solid #d9b56b77;font:800 2.7vmin Rubik,Arial,sans-serif;text-transform:uppercase;box-shadow:inset 0 -.7vmin 0 #00000055,inset 0 .3vmin 0 #ffffff33,0 .5vmin 1vmin #0006;text-shadow:0 .2vmin .8vmin #000a}
+td.used{background:linear-gradient(180deg,#c9cede,#9aa6b8);color:#5b6478;text-decoration:line-through;box-shadow:inset 0 -.5vmin 0 #0002;opacity:.75}
+#app>div:last-child{margin-top:auto;padding-top:1.2vmin}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:1vmin;max-width:98vw}
+.pl{display:inline-block;min-width:20vmin;padding:1vmin 2.4vmin;border-radius:999px;background:linear-gradient(180deg,#5468ff,#2633b8);border:.25vmin solid #ffffff2e;box-shadow:0 .7vmin 1.6vmin #0007,inset 0 .2vmin 0 #ffffff55;text-transform:uppercase;font:700 3.2vmin Unbounded,Arial,sans-serif}
+.pl:nth-child(3n+2){background:linear-gradient(180deg,#f0445c,#a3122a)}
+.pl:nth-child(3n){background:linear-gradient(180deg,#ffd166,#c99208);color:#231603}
+.bar.n5 .pl,.bar.n6 .pl,.bar.n7 .pl{font-size:2.6vmin;min-width:17vmin}
+.bar.n8 .pl,.bar.n9 .pl,.bar.n10 .pl{font-size:2.2vmin;min-width:15vmin;padding:.7vmin 1.2vmin}
+.pl.on{background:linear-gradient(180deg,#ffffff,#ffeec2)!important;color:#10254f!important;animation:glow 1.1s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 1vmin #ffd16688}to{box-shadow:0 0 3.5vmin #ffd166dd}}
+button,input{display:block;width:100%;margin:1.3vmin 0;padding:3.2vw;border-radius:2vmin;font:700 4.2vw Rubik,Arial,sans-serif;transition:transform .12s ease,box-shadow .12s ease}
+button{border:.3vmin solid #d9b56b;background:linear-gradient(180deg,#3364ad,#173d75 55%,#0f2c58);color:#f6f1e4;box-shadow:inset 0 .3vmin 0 #ffffff38,0 .8vmin 2vmin #0009}
+button:active{background:linear-gradient(180deg,#ffd166,#c99208);color:#231603;transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:.45vmin solid #ffd166;outline-offset:.4vmin;box-shadow:0 0 4vmin #ffd16690}
+input{border:.3vmin solid #d9b56b;background:linear-gradient(180deg,#ffffff,#fff6e0);color:#14213a;text-align:center;box-shadow:inset 0 .4vmin 1vmin #0002}
+.buzz{width:62vw;height:62vw;margin:5vw auto;border-radius:50%;border:2vw solid #d9b56b;background:radial-gradient(circle at 32% 28%,#ff8a7a,#e01e38 45%,#8f0f26 75%,#5e0816);color:#fff;font-size:10vw;text-shadow:0 .4vw 1.2vw #000a;box-shadow:0 1.2vmin 0 #3d0510,0 2.5vmin 4vmin #000a,0 0 6vmin #ff335588,inset 0 .5vmin 1vmin #ffffff66}
+.buzz:not(.wait){animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.buzz:active{background:radial-gradient(circle at 32% 28%,#ffb09a,#ff3355 50%,#a3122a);color:#fff}
 .wait{filter:grayscale(.85) brightness(.7)}
-body.phone{font-size:4.6vw}body.phone h1{font-size:9vw}body.phone h2{font-size:5.8vw}body.phone #app{justify-content:flex-start;align-items:stretch}
-h1{font-style:italic;color:#fff;text-shadow:.06em .06em 0 #d11f36,.12em .12em 0 #0008;transform:rotate(-2deg)}
-td{background:linear-gradient(#fff,#dbe9ff);color:#10254f;border:0;border-bottom:.8vmin solid #7fa4dd;font-weight:900}
-td.t{text-align:center;padding:0 1vmin;background:linear-gradient(105deg,#d11f36,#8c0f24);color:#fff;border-bottom-color:#560815;font:800 3.2vmin Rubik,Arial,sans-serif;text-transform:uppercase}
-.pl{border:0;border-radius:1vmin;background:#2a35c4;transform:skewX(-6deg);text-transform:uppercase}
-.pl:nth-child(3n+2){background:#c41a2f}.pl:nth-child(3n){background:#c99208}
-.pl.on{background:#fff;color:#10254f;box-shadow:0 0 4vmin #fff}
-#snd{width:auto;margin:1vmin;padding:1.2vmin 3vmin;font-size:2.6vmin}
+body.phone{font-size:4.6vw}
+body.phone h1{font-size:9vw}
+body.phone h2{font-size:5.6vw}
+body.phone #app{justify-content:flex-start;align-items:stretch;padding-top:4vw}
+body.phone button,body.phone input{font-size:6vw;padding:4.5vw}
+body.phone .buzz{width:68vw;height:68vw}
+#snd{width:auto;margin:1.4vmin;padding:1.4vmin 3.4vmin;font-size:2.6vmin;background:linear-gradient(180deg,#ffd166,#e0a92e);color:#231603;border-color:#fff2c4;box-shadow:0 .8vmin 2.4vmin #000a,0 0 3vmin #ffd16655}
+.trick{color:#ffd166;background:#7a0a1e;border-radius:1vmin;padding:.2vmin 1.4vmin}
+#app>h1:not(:last-child){animation:pop .35s ease both,shimmer 3s ease-in-out infinite alternate}
+#app>#qr{animation:pop .35s ease both,qrglow 2.4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="app"><h2>Загрузка…</h2></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 // Тема: [название, вопросы по возрастанию цены]. Ответы через |. Знак * = задание, его судит соперник.
-const R=[[["Флаги",[["Чей это флаг?","япония","<svg viewBox='0 0 30 20' style='width:42vmin;border:.6vmin solid #fff;border-radius:1vmin'><path fill='#fff' d='M0 0H30V20H0z'/><circle cx='15' cy='10' r='6' fill='#bc002d'/></svg>"],["Чей это флаг?","швеция","<svg viewBox='0 0 30 20' style='width:42vmin;border:.6vmin solid #fff;border-radius:1vmin'><path fill='#006aa7' d='M0 0H30V20H0z'/><path fill='#fecc00' d='M9 0h4v20H9zM0 8h30v4H0z'/></svg>"],["Чей это флаг?","швейцария","<svg viewBox='0 0 30 20' style='width:42vmin;border:.6vmin solid #fff;border-radius:1vmin'><path fill='#d52b1e' d='M0 0H30V20H0z'/><path fill='#fff' d='M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z'/></svg>"],["Чей это флаг?","чехия","<svg viewBox='0 0 30 20' style='width:42vmin;border:.6vmin solid #fff;border-radius:1vmin'><path fill='#fff' d='M0 0H30V20H0z'/><path fill='#d7141a' d='M0 10h30v10H0z'/><path fill='#11457e' d='M0 0L15 10L0 20z'/></svg>"]]],["8 бит",[["Из какой игры эта мелодия?","тетрис|tetris","E5 B4 C5 D5 C5 B4 A4 A4 C5 E5 D5 C5 B4 B4 C5 D5 E5 C5 A4 A4"],["Что это за новогодняя песня?","в лесу родилась елочка|елочка","C4 A4 A4 G4 A4 F4 C4 C4 C4 A4 A4 A#4 G4 C5"],["Фамилия композитора (подсказка: он был глухим)","бетховен","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4"],["Фамилия композитора","моцарт","B4 A4 G#4 A4 C5 - D5 C5 B4 C5 E5 - F5 E5 D#5 E5 B5 A5 G#5 A5 B5 A5 G#5 A5 C6"]]],["В ответе «КОТ»",[["Рубленое мясо, пожаренное лепёшкой","котлета"],["Прозрачная липкая лента","скотч"],["Яма под фундамент дома","котлован"],["Вязаное полотно, из которого шьют футболки","трикотаж"]]],["Блюдо по составу",[["Свёкла, капуста, картофель, бульон","борщ"],["Тесто, томатный соус, сыр","пицца"],["Картофель, горошек, яйца, колбаса, майонез","оливье"],["Рис, баранина, морковь, зира","плов"]]],["Кино по эмодзи",[["🦁👑","король лев"],["🕷️👨","человек паук|человекпаук"],["💍🌋🧝","властелин колец"],["👻🚫🔫","охотники за привидениями"]]]],[["Страна по 3 словам",[["Кенгуру, коала, бумеранг","австралия"],["Пирамиды, Нил, сфинкс","египет"],["Кленовый лист, хоккей, сироп","канада"],["Тюльпаны, мельницы, сыр гауда","нидерланды|голландия"]]],["Спорт по инвентарю",[["Волан и ракетка","бадминтон"],["Кий и лузы","бильярд"],["Камень и щётки","керлинг"],["Рапира и маска","фехтование"]]],["Что дальше?",[["1, 1, 2, 3, 5, 8, …","13"],["П, В, С, Ч, П, …","с|суббота"],["О, Д, Т, Ч, П, …","ш|шесть"],["Январь, март, май, июль, …","август"]]],["Анаграммы: столицы",[["ИГРА","рига"],["СОЛО","осло"],["ЖАПИР","париж"],["БРЕНИЛ","берлин"]]],["Красное, чёрное, зеро",[["?"],["?"],["?"],["?"]]]],[["С подвохом",[["Сколько месяцев в году имеют 28 дней?","12|все"],["Ты обогнал бегуна, который шёл вторым. На каком ты месте?","2|на втором|второе|втором"],["Что можно приготовить, но нельзя съесть?","уроки"],["Сколько концов у трёх с половиной палок?","8|восемь"]]],["Не то, чем кажется",[["Какой жёлтый фрукт ботаники считают ягодой?","банан"],["Какой «орех» на самом деле бобовое?","арахис"],["Какого цвета «чёрный ящик» самолёта?","оранжевый|оранжевого"],["Сколько сердец у осьминога?","3|три"]]],["Фильм по деталям",[["Баня, 31 декабря, самолёт","ирония судьбы"],["Красная и синяя таблетки","матрица"],["Шляпа, хлыст, археолог","индиана джонс"],["Гипс, бриллианты, «чёрт побери»","бриллиантовая рука"]]],["Космос и физика",[["Какую планету называют Красной?","марс"],["Фамилия первого человека на Луне","армстронг"],["Самая горячая планета","венера"],["Что тяжелее: килограмм ваты или килограмм железа?","одинаково|равны|поровну|они равны"]]],["Игры",[["Что надо крикнуть в UNO, когда осталась одна карта?","уно|uno"],["Как зовут усатого водопроводчика в красной кепке?","марио|mario|супер марио"],["Как зовут жёлтого покемона с хвостом-молнией?","пикачу"],["В какой игре мир из кубиков и взрываются криперы?","майнкрафт|minecraft"]]]]];
-const FIN=[["Космос",["Самая горячая планета Солнечной системы","венера"]],["География",["Какая страна сильнее всех вытянута с севера на юг вдоль Тихого океана в Южной Америке?","чили"]],["Наука",["Кто открыл периодический закон химических элементов?","менделеев"]],["Кино",["Кто снял «Иронию судьбы»?","рязанов|эльдар рязанов"]],["История",["Каким годом датируется первое упоминание Москвы?","1147"]]];
+// media: "<...>" = картинка/SVG, иначе ноты мелодии.
+const R=[[
+ ["Школьные вопросы",[
+  ["Сколько струн у балалайки?","3|три"],
+  ["Как зовут самого известного ученика школы Хогвартс?","гарри поттер|гарри"],
+  ["Какой инструмент нужен для измерения и построения углов?","транспортир"],
+  ["Какая часть слова идёт после корня и перед окончанием?","суффикс"]]],
+ ["Игрушки детей двухтысячных",[
+  ["Как называлась игрушка-питомец с экранчиком, за которой надо было ухаживать?","тамагочи"],
+  ["Как называется игра, где нужно складывать падающие кубики?","тетрис"],
+  ["Как называется карманный плеер, в который вставляли кассету?","плеер"],
+  ["Как называлась советская электронная игра с надписью «Ну, погоди!»?","электроника"]]],
+ ["Страна",[
+  ["Кенгуру, коала и город Сидней","австралия"],
+  ["Пирамиды, река Нил и сфинкс","египет"],
+  ["Самая длинная страна мира, тянущаяся вдоль Анд","чили"],
+  ["Страна саун, озёр и муми-троллей","финляндия"]]],
+ ["Спорт по инвентарю",[
+  ["Волан и ракетка","бадминтон"],
+  ["Кий и лузы","бильярд"],
+  ["Камень и щётки","керлинг"],
+  ["Рапира и маска","фехтование"]]],
+ ["Блюдо по ингредиентам",[
+  ["Свёкла, капуста, картофель, бульон","борщ"],
+  ["Тесто, томатный соус, сыр","пицца"],
+  ["Картофель, горошек, яйца, колбаса, майонез","оливье"],
+  ["Рис, баранина, морковь, зира","плов"]]]
+],[
+ ["Мемы и эмодзи",[
+  ["Угадай мультфильм: 🦁👑","король лев"],
+  ["Угадай супергероя: 🕷️👨","человек-паук|человек паук"],
+  ["Угадай фильм: 💍🌋🧝","властелин колец"],
+  ["Угадай мультфильм: 🐺🐰","ну погоди|ну, погоди"]]],
+ ["Логические загадки",[
+  ["Сколько месяцев в году имеют 28 дней?","12|все"],
+  ["Ты обогнал бегуна, который шёл вторым. На каком ты месте?","2|втором|на втором"],
+  ["Что можно приготовить, но нельзя съесть?","уроки"],
+  ["Сколько концов у трёх с половиной палок?","8|восемь"]]],
+ ["Угадай сериал",[
+  ["Сериал про шестерых друзей из Нью-Йорка","друзья|friends"],
+  ["Сериал про гениального доктора, который ходит с тростью","хауз|доктор хауз"],
+  ["Сериал про учителя, который увлёкся криминалом","во все тяжкие|брейкинг бэд|breaking bad"],
+  ["Сериал про остров, с которого не получилось выбраться","lost|потерпевшие крушение"]]],
+ ["Анаграммы: столицы",[
+  ["ИГРА","рига"],
+  ["СОЛО","осло"],
+  ["ЖАПИР","париж"],
+  ["БРЕНИЛ","берлин"]]],
+ ["Сладости",[
+  ["Из чего делают шоколад?","какао|какао бобы|какао-бобы"],
+  ["Как называется сладкая вата, которую едят на ярмарке?","сахарная вата|сладкая вата"],
+  ["Какой плетёный хлеб с изюмом едят на Пасху?","кулич"],
+  ["Какое лакомство делают из сгущёнки и оно «тает во рту»?","ирис|ириска"]]]
+],[
+ ["Кинематограф",[
+  ["Баня, 31 декабря, самолёт","ирония судьбы"],
+  ["Красная и синяя таблетки","матрица"],
+  ["Шляпа, хлыст и археолог","индиана джонс"],
+  ["Гипс, бриллианты и «Руссо туристо»","бриллиантовая рука"]]],
+ ["Животные",[
+  ["Какое животное самое быстрое на суше?","гепард"],
+  ["Сколько сердец у осьминога?","3|три"],
+  ["Какое животное спит стоя?","лошадь"],
+  ["Кто умеет летать задом наперёд?","колибри"]]],
+ ["Мелодии на слух",[
+  ["Из какой компьютерной игры эта мелодия?","тетрис","E5 B4 C5 D5 C5 B4 A4 A4 C5 E5 D5 C5 B4 B4 C5 D5 E5 C5 A4 A4"],
+  ["Что это за новогодняя песенка?","в лесу родилась ёлочка|елочка","C4 A4 A4 G4 A4 F4 C4 C4 C4 A4 A4 A#4 G4 C5"],
+  ["Фамилия композитора, который был глухим","бетховен","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4"],
+  ["Фамилия композитора «Маленькой ночной серенады»","моцарт","B4 A4 G#4 A4 C5 - D5 C5 B4 C5 E5 - F5 E5 D#5 E5 B5 A5 G#5 A5 B5 A5 G#5 A5 C6"]]],
+ ["Технологии",[
+  ["Сколько гигабайт в одном терабайте?","1024|тысяча двести двадцать четыре"],
+  ["Как называется язык, на котором написана эта игра?","html"],
+  ["Что означает аббревиатура USB?","универсальная шина|universal serial bus"],
+  ["Как зовут голосового помощника от Яндекса?","алиса"]]],
+ ["Знаменитости",[
+  ["Кто ведёт шоу «Свояк»?","дима ковал|дима коваль|ковал"],
+  ["Кто такой Илья Сатир?","пародист"],
+  ["Кто снял фильм «Брат»?","балабанов|алексей балабанов"],
+  ["Кто сыграл Шерлока Холмса в сериале BBC?","камербэтч|бенедикт камербэтч|кэмбербэтч"]]]
+]];
+const FIN=[
+ ["Космос",["Самая горячая планета Солнечной системы","венера"]],
+ ["География",["Какая страна самая большая в мире?","россия"]],
+ ["Наука",["Кто открыл периодический закон химических элементов?","менделеев"]],
+ ["Кино",["Кто снял фильм «Ирония судьбы»?","рязанов|эльдар рязанов"]],
+ ["История",["Каким годом датируется первое упоминание Москвы?","1147"]]
+];
+const MOD={3:"cat",15:"cat",10:"bid",17:"swap",7:"take",5:"trick"};
 const total=r=>R[r].reduce((n,t)=>n+t[1].length,0);
 const app=document.getElementById("app"),PRE="ny-svoyak-";
-const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const esc=s=>String(s).replace(/[&<>\"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const norm=s=>String(s).toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9 ]/g,"").trim();
 function near(a,b){if(a===b)return true;if(b.length<5||/\d/.test(b)||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)}
 const right=(a,key)=>key.split("|").some(k=>near(norm(a),norm(k)));
@@ -71,9 +178,10 @@ function open(){code=""+Math.floor(1000+Math.random()*9000);peer=new Peer(PRE+co
 peer.on("open",draw);
 peer.on("connection",c=>{c.on("data",d=>got(c,d));c.on("close",sync)});
 peer.on("disconnected",()=>setTimeout(()=>{if(!peer.destroyed)peer.reconnect()},2000));
-peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();open()}else if(!all().length&&!peer.open)app.innerHTML="<h2>Нет связи. Обновите страницу.</h2>"})}
+peer.on("error",e=>{if(e.type==="unavailable-id"){peer.destroy();open()}else if(!all().length&&!peer.open)app.innerHTML="<h2>Нет связи. Обновите страницу.</h2>"}
+)}
 function got(c,d){
- if(d.t==="hi"){if(!P[d.id]){if(all().length>=4||ph!=="lobby")return c.send({h:"<h2>Мест нет или игра уже идёт</h2>"});P[d.id]={name:String(d.name).slice(0,12),s:0}}P[d.id].c=c;if(ph==="lobby")draw();return sync()}
+ if(d.t==="hi"){if(!P[d.id]){if(all().length>=10||ph!=="lobby")return c.send({h:"<h2>Мест нет или игра уже идёт</h2>"});P[d.id]={name:String(d.name).slice(0,12),s:0}}P[d.id].c=c;if(ph==="lobby")draw();return sync()}
  const id=all().find(i=>P[i].c===c);if(!id||d.k!==k)return;const v=d.v;
  if(ph==="lobby"||ph==="end"){rounds=v==="short"?1:3;all().forEach(i=>P[i].s=0);turn=all()[Math.floor(Math.random()*all().length)];r=0;used={};intro()}
  else if(ph==="board"&&(id===turn||!P[turn].c.open))pick(v);
@@ -82,7 +190,7 @@ function got(c,d){
  else if(ph==="bid"&&!(id in stake)){stake[id]=Math.min(Math.max(q.val,Math.floor(+v)||0),Math.max(q.val,P[id].s));if(on().every(i=>i in stake))endBid();else sync()}
  else if(ph==="read"&&v==="buzz")lock[id]=Date.now()+1500;
  else if(ph==="buzz"&&v==="buzz"&&!tried.includes(id)&&!(lock[id]>Date.now())){who=id;answer()}
- else if(ph==="answer"&&id===who){if(q.task)go("judge",40,()=>result(false));else result(right(v,q.key),v)}
+ else if(ph==="answer"&&id===who){if(q.task)go("judge",40,()=>result(false));else result(q.kind==="trick"?(norm(v)!==""&&!right(v,q.key)):right(v,q.key),v)}
  else if(ph==="judge"&&id!==who)result(v==="yes");
  else if(ph==="fsel"&&id===turn&&themes.includes(+v)){themes=themes.filter(t=>t!==+v);const a=rich();turn=a[(a.indexOf(turn)+1)%a.length];themes.length>1?go("fsel",30,cut):bets()}
  else if(ph==="fbet"&&rich().includes(id)&&!(id in stake)){stake[id]=Math.min(Math.max(1,Math.floor(+v)||1),P[id].s);if(rich().every(i=>i in stake))finalQ();else sync()}
@@ -90,8 +198,7 @@ function got(c,d){
 }
 function pick(v){const a=String(v).split("-").map(Number),t=R[r][a[0]];if(!t||!t[1][a[1]]||used[v])return;used[v]=1;
  const x=t[1][a[1]];q={theme:t[0],val:(a[1]+1)*100*(r+1),task:x[0][0]==="*",text:x[0].replace("* ",""),key:x[1],media:x[2]};tried=[];stake={};msg="";
- const left=total(r)-Object.keys(used).length;q.kind={3:"cat",15:"cat",10:"bid",17:"swap",7:"take"}[left]||"";
- if(x[0]==="?"){q.opts=["Красное","Чёрное","Зеро"];q.text="🎰 Красное, чёрное или зеро?";q.key=q.opts[Math.floor(Math.random()*3)]}
+ const left=total(r)-Object.keys(used).length;q.kind=MOD[left]||"";
  if(q.kind==="cat"&&on().length>1)go("cat",25,()=>{who=turn=on().find(i=>i!==turn)||turn;ask()});
  else if((q.kind==="swap"||q.kind==="take")&&on().length>1)go("mod",25,read);else if(q.kind==="bid")go("bid",30,endBid);else read()}
 function endBid(){let best;on().forEach(i=>{if(!(i in stake))stake[i]=q.val;if(!best||stake[i]>stake[best])best=i});who=turn=best||turn;q.val=stake[who]||q.val;ask()}
@@ -99,7 +206,7 @@ function ask(){q.solo=true;answer()}
 function read(){lock={};go("read",2+q.text.length*.05+(q.media&&q.media[0]!=="<"?6:0),()=>go("buzz",12,()=>reveal("Никто не ответил")))}
 function answer(){go("answer",q.task?60:30,()=>q.task?go("judge",40,()=>result(false)):result(false))}
 function result(ok,said){P[who].s+=ok?q.val:-q.val;tried.push(who);
- msg=nm(who)+(ok?": верно! +":": неверно. −")+q.val+(said&&!ok?" («"+esc(said)+"»)":"");
+ msg=q.kind==="trick"?nm(who)+(ok?" ответил неправильно — так и надо! +":" ответил правильно. −")+q.val:nm(who)+(ok?": верно! +":": неверно. −")+q.val+(said&&!ok?" («"+esc(said)+"»)":"");
  if(ok){turn=who;return reveal(msg)}
  if(!q.solo&&on().some(i=>!tried.includes(i))){lock={};go("buzz",10,()=>reveal("Никто не ответил"))}else reveal(msg)}
 function reveal(m){msg=m;go("reveal",5,next)}
@@ -111,15 +218,15 @@ function cut(){themes.shift();themes.length>1?go("fsel",30,cut):bets()}
 function bets(){stake={};go("fbet",40,finalQ)}
 function finalQ(){rich().forEach(i=>{if(!(i in stake))stake[i]=1});lock={};go("fans",45,finalEnd)}
 function finalEnd(){const key=FIN[themes[0]][1][1];msg=Object.keys(stake).map(i=>{const ok=right(lock[i]||"",key);P[i].s+=ok?stake[i]:-stake[i];return "<p>"+nm(i)+": «"+esc(lock[i]||"—")+"» "+(ok?"+":"−")+stake[i]+"</p>"}).join("")+"<p>Ответ: "+esc(key.split("|")[0])+"</p>";go("end")}
-function bar(){return "<div>"+all().map(i=>"<span class='pl"+(i===(ph==="board"?turn:["answer","judge"].includes(ph)?who:"")?" on":"")+"'>"+nm(i)+"<br>"+P[i].s+"</span>").join("")+"</div>"}
+function bar(){return "<div class='bar n"+all().length+"'>"+all().map(i=>"<span class='pl"+(i===(ph==="board"?turn:["answer","judge"].includes(ph)?who:"")?" on":"")+"'>"+nm(i)+"<br>"+P[i].s+"</span>").join("")+"</div>"}
 function draw(){let h="";
- if(ph==="lobby"){h="<h1>Новогодний свояк</h1><div id='qr'></div><button id='snd' autofocus>Включить звук (кнопка OK на пульте)</button><p>Отсканируйте код телефоном. Комната "+code+"</p>"}
- else if(ph==="board")h="<p>Раунд "+(r+1)+". Выбирает "+nm(turn)+"</p><table>"+R[r].map((t,a)=>"<tr><td class='t'>"+t[0]+"</td>"+t[1].map((x,b)=>"<td>"+(used[a+"-"+b]?"":(b+1)*100*(r+1))+"</td>").join("")+"</tr>").join("")+"</table>";
+ if(ph==="lobby"){h="<h1>Новогодний свояк</h1><div id='qr'></div><button id='snd' autofocus>Включить звук (кнопка OK на пульте)</button><p>Отсканируйте код телефоном · до 10 игроков · комната "+code+"</p>"}
+ else if(ph==="board")h="<p>Раунд "+(r+1)+" из "+rounds+". Выбирает "+nm(turn)+"</p><table>"+R[r].map((t,a)=>"<tr><td class='t'>"+t[0]+"</td>"+t[1].map((x,b)=>"<td class='"+(used[a+"-"+b]?"used":"")+"'>"+(used[a+"-"+b]?"":(b+1)*100*(r+1))+"</td>").join("")+"</tr>").join("")+"</table>";
  else if(ph==="intro")h="<h1>Раунд "+(r+1)+"</h1>"+R[r].map(t=>"<p>"+t[0]+"</p>").join("");
  else if(ph==="mod")h="<h1>Модификатор!</h1><h2>"+nm(turn)+(q.kind==="swap"?" может поменяться баллами":" может забрать 300 баллов")+"</h2>";
  else if(ph==="cat")h="<h1>Кот в мешке!</h1><h2>"+nm(turn)+" отдаёт вопрос сопернику</h2>";
  else if(ph==="bid")h="<h1>Аукцион!</h1><h2>"+q.theme+". Делайте ставки на телефонах</h2>";
- else if(["read","buzz","answer","judge"].includes(ph))h="<p>"+q.theme+" за "+q.val+"</p>"+(q.media&&q.media[0]==="<"?q.media:"")+"<h2>"+esc(q.text)+"</h2><p>"+(ph==="read"?"Читаем…":ph==="buzz"?"ЖМИТЕ! "+msg:ph==="answer"?"Отвечает "+nm(who):"Соперник оценивает")+"</p>";
+ else if(["read","buzz","answer","judge"].includes(ph))h="<p>"+q.theme+" за "+q.val+(q.kind==="trick"?" · <span class='trick'>отвечай НЕПРАВИЛЬНО</span>":"")+"</p>"+(q.media&&q.media[0]==="<"?q.media:"")+"<h2>"+esc(q.text)+"</h2><p>"+(ph==="read"?"Читаем…":ph==="buzz"?"ЖМИТЕ! "+msg:ph==="answer"?"Отвечает "+nm(who):"Соперник оценивает")+"</p>";
  else if(ph==="reveal")h="<h2>"+msg+"</h2>"+(q.task?"":"<p>Ответ: "+esc(q.key.split("|")[0])+"</p>");
  else if(ph==="fsel")h="<h1>Финал</h1><p>"+nm(turn)+" убирает тему</p>"+themes.map(t=>"<h2>"+FIN[t][0]+"</h2>").join("");
  else if(ph==="fbet")h="<h1>"+FIN[themes[0]][0]+"</h1><h2>Тайные ставки на телефонах</h2>";
@@ -139,7 +246,7 @@ function ui(id){const me=P[id],w="<h2>Смотри на экран</h2>",start=b
  if(ph==="cat"&&id===turn)return "<h2>Кому отдать кота?</h2>"+on().filter(i=>i!==id).map(i=>btn(i,nm(i))).join("");
  if(ph==="bid"&&!(id in stake))return "<h2>Ставка от "+q.val+" до "+Math.max(q.val,me.s)+"</h2>"+inp("Ставка","number");
  if(ph==="read"||ph==="buzz")return tried.includes(id)?w:btn("buzz",ph==="read"?"Жди…":"ЖМИ!","buzz"+(ph==="read"?" wait":""));
- if(ph==="answer"&&id===who)return "<h2>"+esc(q.text)+"</h2>"+(q.opts?q.opts.map(o=>btn(o,o)).join(""):q.task?"<p>Выполняй, потом жми</p>"+btn("done","Готово"):inp("Твой ответ","text"));
+ if(ph==="answer"&&id===who)return "<h2>"+esc(q.text)+"</h2>"+(q.task?"<p>Выполняй, потом жми</p>"+btn("done","Готово"):inp(q.kind==="trick"?"Твой НЕВЕРНЫЙ ответ":"Твой ответ","text"));
  if(ph==="judge"&&id!==who)return "<h2>Засчитываем? "+esc(q.text)+"</h2>"+btn("yes","Засчитано")+btn("no","Не засчитано");
  if(ph==="fsel"&&id===turn)return "<h2>Убери одну тему</h2>"+themes.map(t=>btn(t,FIN[t][0])).join("");
  if(ph==="fbet"&&rich().includes(id)&&!(id in stake))return "<h2>Ставка от 1 до "+me.s+"</h2>"+inp("Ставка","number");
@@ -163,4 +270,4 @@ function show(m){if(m.h===last&&m.k===k)return;last=m.h;k=m.k;app.innerHTML=m.h;
  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>send(b.dataset.v));
  const s=document.getElementById("send");if(s)s.onclick=()=>{const v=document.getElementById("in").value.trim();if(v)send(v)}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&name&&!(conn&&conn.open))connect()})}
-</script></body></html>
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72bcd73be56f6f0',t:'MTc5ODc0NjUxNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72bcd73be56f6f0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
