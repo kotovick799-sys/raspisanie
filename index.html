@@ -56,6 +56,7 @@ body.phone button,body.phone input{font-size:6vw;padding:4.5vw}
 body.phone .buzz{width:68vw;height:68vw}
 #snd{width:auto;margin:1.4vmin;padding:1.4vmin 3.4vmin;font-size:2.6vmin;background:linear-gradient(180deg,#ffd166,#e0a92e);color:#231603;border-color:#fff2c4;box-shadow:0 .8vmin 2.4vmin #000a,0 0 3vmin #ffd16655}
 .trick{color:#ffd166;background:#7a0a1e;border-radius:1vmin;padding:.2vmin 1.4vmin}
+#fs{position:fixed;top:3.2vmin;right:1.5vmin;width:auto;margin:0;padding:1vmin 2vmin;font-size:2.4vmin;border-radius:999px;opacity:.92;z-index:7}
 #app>h1:not(:last-child){animation:pop .35s ease both,shimmer 3s ease-in-out infinite alternate}
 #app>#qr{animation:pop .35s ease both,qrglow 2.4s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -243,7 +244,7 @@ function draw(){let h="";
  else if(ph==="fbet")h="<h1>"+FIN[themes[0]][0]+"</h1><h2>Тайные ставки на телефонах</h2>";
  else if(ph==="fans")h="<h2>"+FIN[themes[0]][1][0]+"</h2><p>Пишите ответ, 45 секунд</p>";
  else{const top=Math.max(...all().map(i=>P[i].s)),w=all().filter(i=>P[i].s===top);h="<h1>"+(w.length>1?"Ничья!":"Победил "+nm(w[0]))+"</h1>"+msg+"<p>С Новым годом!</p>"}
- app.innerHTML=h+bar();
+ app.innerHTML=h+bar()+"<button id='fs' onclick='try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){})}catch(e){}' title='Во весь экран'>⛶ Экран</button>";
  if((ph==="read"||ph==="answer")&&q.media&&q.media[0]!=="<"&&played!==q){played=q;play(q.media)}
  if(ph==="lobby")document.getElementById("snd").focus();
  if(ph==="lobby"&&window.QRCode)new QRCode(document.getElementById("qr"),{text:location.href.split("?")[0]+"?r="+code,width:400,height:400})}
@@ -281,4 +282,4 @@ function show(m){if(m.h===last&&m.k===k)return;last=m.h;k=m.k;app.innerHTML=m.h;
  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>send(b.dataset.v));
  const s=document.getElementById("send");if(s)s.onclick=()=>{const v=document.getElementById("in").value.trim();if(v)send(v)}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&name&&!(conn&&conn.open))connect()})}
-</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72cdc474a9aa617',t:'MTc5ODc1NzYwNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72cdc474a9aa617',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72ce5e8dfbf35ff',t:'MTc5ODc1ODAwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72ce5e8dfbf35ff',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
